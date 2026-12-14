@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "jvm.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/jvm.py",
+            "console": "integratedTerminal",
+            "args": ["-cp", "java", "HelloWorld"],
+            "justMyCode": true,
+            "env": {
+                "MIAOWA_ENV": "DEV"
+            }
+        }
+    ]
+}
