@@ -34,7 +34,8 @@ def start_jvm(classpath: str, classname: str, args: List[str]):
     # print(len(data))
 
     # parse class file
-    class_file = ClassFile.parse(data)
+    class_file = ClassFile(data).parse()
+    class_file.print()
 
 
 if __name__ == '__main__':
