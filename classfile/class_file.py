@@ -1,5 +1,5 @@
 
-from utils import AttrDict
+from utils import AttrDict, hex_str
 
 from .class_reader import ClassReader
 
@@ -57,11 +57,8 @@ class ClassFile:
         self.data.constant_pool_count = self._class_reader.read_u2()
 
     def print(self):
-        print("magic_number:", self.hex_str(self.data.magic_number))
-        print("major_version:", self.hex_str(self.data.major_version))
-        print("minor_version:", self.hex_str(self.data.minor_version))
-        print("constant_pool_count:", self.hex_str(
+        print("magic_number:", hex_str(self.data.magic_number))
+        print("major_version:", hex_str(self.data.major_version))
+        print("minor_version:", hex_str(self.data.minor_version))
+        print("constant_pool_count:", hex_str(
             self.data.constant_pool_count))
-
-    def hex_str(self, data):
-        return f"{data:02X}"
