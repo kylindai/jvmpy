@@ -1,4 +1,6 @@
 
+from utils import AttrDict
+
 from .class_reader import ClassReader
 
 """
@@ -23,14 +25,6 @@ ClassFile {
 """
 
 
-class AttrDict(dict):
-    def __getattr__(self, name):
-        try:
-            return self[name]
-        except Exception as e:
-            return None
-
-
 class ClassFile:
 
     def __init__(self, class_file_bytes: bytes):
@@ -46,6 +40,7 @@ class ClassFile:
     def parse(self) -> ClassFile:
         self.parse_magic_number()
         self.parse_version()
+        self.parse_constant_pool()
         return self
 
     def parse_magic_number(self):
@@ -57,11 +52,16 @@ class ClassFile:
     def parse_version(self):
         self.data.major_version = self._class_reader.read_u2()
         self.data.minor_version = self._class_reader.read_u2()
-        
+
+    def parse_constant_pool(self):
+        self.data.constant_pool_count = self._class_reader.read_u2()
+
     def print(self):
         print("magic_number:", self.hex_str(self.data.magic_number))
         print("major_version:", self.hex_str(self.data.major_version))
         print("minor_version:", self.hex_str(self.data.minor_version))
+        print("constant_pool_count:", self.hex_str(
+            self.data.constant_pool_count))
 
     def hex_str(self, data):
         return f"{data:02X}"
